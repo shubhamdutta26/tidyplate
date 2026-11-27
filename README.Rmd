@@ -139,5 +139,4 @@ files read the `vignette("advanced")`.
 To cite package ‘tidyplate’ in publications use:
 
 Dutta S (2024). _tidyplate: Transform Microplate Data into Tibbles_. R package
-version 2.0.1.9000, https://github.com/shubhamdutta26/tidyplate,
-<https://www.shubhamdutta.com/tidyplate/>.
+version 2.0.1.9000, https://github.com/shubhamdutta26/tidyplate

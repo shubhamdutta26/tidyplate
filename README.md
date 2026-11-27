@@ -103,7 +103,7 @@ incorrect_file <- system.file("extdata",
 check_plate(incorrect_file) # Error type displayed
 #> Error:
 #> ! Invalid plate row identifiers.
-#> ℹ File: /tmp/Rtmpiq7Xdo/temp_libpath4823b6cc2d04b/tidyplate/extdata/incorrect_format.csv
+#> ℹ File: /tmp/Rtmpiq7Xdo/temp_libpath4823b5931b999/tidyplate/extdata/incorrect_format.csv
 #> ℹ Plate 2 ("partial")
 #> ✖ Cell A16 (imported row 16, column 1): expected "E"; found <missing>.
 ```
@@ -160,5 +160,4 @@ To cite package ‘tidyplate’ in publications use:
 
 Dutta S (2024). *tidyplate: Transform Microplate Data into Tibbles*. R
 package version 2.0.1.9000,
-<https://github.com/shubhamdutta26/tidyplate>,
-<https://www.shubhamdutta.com/tidyplate/>.
+<https://github.com/shubhamdutta26/tidyplate>
