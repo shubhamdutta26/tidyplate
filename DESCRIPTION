@@ -13,7 +13,7 @@ Description: The goal of 'tidyplate' is to help researchers convert
     6-well, 12-well, 24-well, 48-well, 96-well, 384-well, and, 1536-well
     plates.
 License: MIT + file LICENSE
-URL: https://www.shubhamdutta.com/tidyplate/,
+URL: https://shubhamdutta26.github.io/tidyplate/,
     https://github.com/shubhamdutta26/tidyplate
 BugReports: https://github.com/shubhamdutta26/tidyplate/issues
 Imports: 

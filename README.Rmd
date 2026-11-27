@@ -13,7 +13,7 @@ knitr::opts_chunk$set(
 )
 ```
 
-# tidyplate <a href="https://www.shubhamdutta.com/tidyplate//"><img src="man/figures/logo.png" align="right" height="139" alt="tidyplate website" /></a>
+# tidyplate <a href="https://shubhamdutta26.github.io/tidyplate/"><img src="man/figures/logo.png" align="right" height="139" alt="tidyplate website" /></a>
 
 <!-- badges: start -->
 

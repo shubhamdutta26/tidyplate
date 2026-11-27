@@ -1,7 +1,7 @@
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
-# tidyplate <a href="https://www.shubhamdutta.com/tidyplate//"><img src="man/figures/logo.png" align="right" height="139" alt="tidyplate website" /></a>
+# tidyplate <a href="https://shubhamdutta26.github.io/tidyplate/"><img src="man/figures/logo.png" align="right" height="139" alt="tidyplate website" /></a>
 
 <!-- badges: start -->
 
@@ -103,7 +103,7 @@ incorrect_file <- system.file("extdata",
 check_plate(incorrect_file) # Error type displayed
 #> Error:
 #> ! Invalid plate row identifiers.
-#> ℹ File: /tmp/RtmpX9X2NL/temp_libpath4322499a7de1/tidyplate/extdata/incorrect_format.csv
+#> ℹ File: /tmp/Rtmpiq7Xdo/temp_libpath4823b32de2f5b/tidyplate/extdata/incorrect_format.csv
 #> ℹ Plate 2 ("partial")
 #> ✖ Cell A16 (imported row 16, column 1): expected "E"; found <missing>.
 ```
