@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">tidyplate</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.2.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">3.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -44,96 +44,118 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="development version" id="tidyplate-development-version">tidyplate (development version)<a class="anchor" aria-label="anchor" href="#tidyplate-development-version"></a></h2>
+<h2 class="pkg-version" data-toc-text="3.0.0" id="tidyplate-300">tidyplate 3.0.0<a class="anchor" aria-label="anchor" href="#tidyplate-300"></a></h2>
+<div class="section level3">
+<h3 id="major-changes-3-0-0">Major changes<a class="anchor" aria-label="anchor" href="#major-changes-3-0-0"></a></h3>
+<ul><li>Rewrote the core package functions to improve computational efficiency, maintainability, and reliability.</li>
+<li>Refactored the internal package architecture to reduce code duplication and improve consistency across functions.</li>
+<li>Introduced a centralized error-handling system.</li>
+<li>Improved input validation and microplate geometry validation.</li>
+<li>Enhanced error diagnostics to provide more informative and actionable messages, including the location and nature of invalid input where applicable.</li>
+<li>Standardized error and warning handling across the package.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="performance-improvements-3-0-0">Performance improvements<a class="anchor" aria-label="anchor" href="#performance-improvements-3-0-0"></a></h3>
+<ul><li>Optimized internal microplate data processing workflows.</li>
+<li>Improved the benchmarking framework for performance comparisons with <code>plater::read_plate()</code>.</li>
+<li>Introduced output equivalence validation in the benchmarking workflow.</li>
+<li>Moved the benchmarking script to a dedicated <code>benchmarks/</code> directory for reproducibility and to minimize package build and check times.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="testing-and-reliability-3-0-0">Testing and reliability<a class="anchor" aria-label="anchor" href="#testing-and-reliability-3-0-0"></a></h3>
+<ul><li>Revised and expanded unit tests for core package functions.</li>
+<li>Added dedicated tests for the centralized error-handling system.</li>
+<li>Improved test coverage for invalid inputs, edge cases, and supported microplate formats.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="documentation-3-0-0">Documentation<a class="anchor" aria-label="anchor" href="#documentation-3-0-0"></a></h3>
+<ul><li>Updated function documentation to reflect the revised implementation.</li>
+<li>Updated the performance comparison vignette with benchmarking methodology, reproducibility instructions, and limitations.</li>
+<li>Improved documentation accessibility by adding alternative text to figures.</li>
+<li>Updated the pkgdown website.</li>
+</ul></div>
 </div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="2.2.0" id="tidyplate-220">tidyplate 2.2.0<a class="anchor" aria-label="anchor" href="#tidyplate-220"></a></h2><p class="text-muted">CRAN release: 2024-12-06</p>
-</div>
-    <div class="section level2">
-<h2 class="pkg-version" data-toc-text="2.2.0" id="tidyplate-220-development-version">tidyplate 2.2.0 (development version)<a class="anchor" aria-label="anchor" href="#tidyplate-220-development-version"></a></h2><p class="text-muted">CRAN release: 2024-12-06</p>
-<div class="section level4">
-<h4 id="minor-changes-2-2-0">Minor changes<a class="anchor" aria-label="anchor" href="#minor-changes-2-2-0"></a></h4>
-<ul><li>Fixed type mismatch in plate validation when comparing column identifiers.</li>
-<li>Added vignette with <code>plater::read_plate()</code> comparison.</li>
-<li>Added comparison code in <code>inst</code> folder.</li>
+<div class="section level3">
+<h3 id="bug-fixes-2-2-0">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-2-2-0"></a></h3>
+<ul><li>Fixed a type mismatch when comparing column identifiers during plate validation.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="documentation-2-2-0">Documentation<a class="anchor" aria-label="anchor" href="#documentation-2-2-0"></a></h3>
+<ul><li>Added a vignette comparing the performance of <code><a href="../reference/tidy_plate.html">tidy_plate()</a></code> with <code>plater::read_plate()</code>.</li>
+<li>Added the benchmarking script to the <code>inst/</code> directory.</li>
 </ul></div>
 </div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="2.1.0" id="tidyplate-210">tidyplate 2.1.0<a class="anchor" aria-label="anchor" href="#tidyplate-210"></a></h2><p class="text-muted">CRAN release: 2024-11-18</p>
-<div class="section level4">
-<h4 id="new-features-2-1-0">New features<a class="anchor" aria-label="anchor" href="#new-features-2-1-0"></a></h4>
-<ul><li>
-<code><a href="../reference/generate_plate.html">generate_plate()</a></code>: Exports a tibble into plate-shaped csv or xlsx file.</li>
+<div class="section level3">
+<h3 id="new-features-2-1-0">New features<a class="anchor" aria-label="anchor" href="#new-features-2-1-0"></a></h3>
+<ul><li>Added <code><a href="../reference/generate_plate.html">generate_plate()</a></code> to export tidy data into plate-shaped CSV or Excel files.</li>
 </ul></div>
-<div class="section level4">
-<h4 id="major-changes-2-1-0">Major changes<a class="anchor" aria-label="anchor" href="#major-changes-2-1-0"></a></h4>
-<ul><li>Soft deprecation of <code>file_type</code> argument in <code><a href="../reference/build_plate.html">build_plate()</a></code> and replaced with <code>file</code>.</li>
-<li>
-<code><a href="../reference/view_plate_names.html">view_plate_names()</a></code> returns plate names even when the plate names are not valid with a warning.</li>
+<div class="section level3">
+<h3 id="major-changes-2-1-0">Major changes<a class="anchor" aria-label="anchor" href="#major-changes-2-1-0"></a></h3>
+<ul><li>Soft-deprecated the <code>file_type</code> argument in <code><a href="../reference/build_plate.html">build_plate()</a></code> in favor of the <code>file</code> argument.</li>
+<li>Updated <code><a href="../reference/view_plate_names.html">view_plate_names()</a></code> to return plate names even when invalid names are detected, accompanied by a warning.</li>
 </ul></div>
-<div class="section level4">
-<h4 id="minor-changes-2-1-0">Minor changes<a class="anchor" aria-label="anchor" href="#minor-changes-2-1-0"></a></h4>
+<div class="section level3">
+<h3 id="minor-improvements-2-1-0">Minor improvements<a class="anchor" aria-label="anchor" href="#minor-improvements-2-1-0"></a></h3>
 <ul><li>Improved error and warning messages.</li>
-<li>Polished README and vignettes.</li>
-<li>Added description field for each function.</li>
-<li>Added more tests.</li>
+<li>Improved README and vignette documentation.</li>
+<li>Added descriptions to function documentation.</li>
+<li>Expanded unit test coverage.</li>
 </ul></div>
 </div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="2.0.1" id="tidyplate-201">tidyplate 2.0.1<a class="anchor" aria-label="anchor" href="#tidyplate-201"></a></h2><p class="text-muted">CRAN release: 2024-10-08</p>
-<div class="section level4">
-<h4 id="minor-changes-2-0-1">Minor changes<a class="anchor" aria-label="anchor" href="#minor-changes-2-0-1"></a></h4>
-<ul><li>Exported <code><a href="../reference/build_plate.html">build_plate()</a></code> to NAMESPACE.</li>
+<div class="section level3">
+<h3 id="bug-fixes-2-0-1">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-2-0-1"></a></h3>
+<ul><li>Exported <code><a href="../reference/build_plate.html">build_plate()</a></code> in the package <code>NAMESPACE</code>.</li>
 </ul></div>
 </div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="2.0.0" id="tidyplate-200">tidyplate 2.0.0<a class="anchor" aria-label="anchor" href="#tidyplate-200"></a></h2><p class="text-muted">CRAN release: 2024-10-04</p>
-<div class="section level4">
-<h4 id="new-features-2-0-0">New features<a class="anchor" aria-label="anchor" href="#new-features-2-0-0"></a></h4>
-<ul><li>
-<code><a href="../reference/build_plate.html">build_plate()</a></code>: Generate plate templates.</li>
+<div class="section level3">
+<h3 id="new-features-2-0-0">New features<a class="anchor" aria-label="anchor" href="#new-features-2-0-0"></a></h3>
+<ul><li>Added <code><a href="../reference/build_plate.html">build_plate()</a></code> to generate microplate templates.</li>
 </ul></div>
-<div class="section level4">
-<h4 id="major-changes-2-0-0">Major changes<a class="anchor" aria-label="anchor" href="#major-changes-2-0-0"></a></h4>
-<ul><li>All functions are rewritten to improve speed and efficiency.</li>
+<div class="section level3">
+<h3 id="major-changes-2-0-0">Major changes<a class="anchor" aria-label="anchor" href="#major-changes-2-0-0"></a></h3>
+<ul><li>Rewrote all existing functions to improve computational performance and efficiency.</li>
 </ul></div>
-<div class="section level4">
-<h4 id="minor-changes-2-0-0">Minor changes<a class="anchor" aria-label="anchor" href="#minor-changes-2-0-0"></a></h4>
-<ul><li>Added more examples in vignette and README.</li>
-<li>Polished Roxygen documentation.</li>
+<div class="section level3">
+<h3 id="documentation-2-0-0">Documentation<a class="anchor" aria-label="anchor" href="#documentation-2-0-0"></a></h3>
+<ul><li>Added more examples to the vignettes and README.</li>
+<li>Improved roxygen2 documentation.</li>
 </ul></div>
 </div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.1.0" id="tidyplate-110">tidyplate 1.1.0<a class="anchor" aria-label="anchor" href="#tidyplate-110"></a></h2><p class="text-muted">CRAN release: 2024-02-04</p>
-<div class="section level4">
-<h4 id="minor-changes-1-1-0">Minor changes<a class="anchor" aria-label="anchor" href="#minor-changes-1-1-0"></a></h4>
-<ul><li>Removed tidyplate warnings.</li>
-<li>
-<code>well_id</code> column will now have leading zeros.</li>
+<div class="section level3">
+<h3 id="minor-improvements-1-1-0">Minor improvements<a class="anchor" aria-label="anchor" href="#minor-improvements-1-1-0"></a></h3>
+<ul><li>Removed unnecessary package warnings.</li>
+<li>Updated well identifiers in the <code>well_id</code> column to include leading zeros.</li>
 </ul></div>
-<div class="section level4">
-<h4 id="bug-fixes-1-1-0">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-1-1-0"></a></h4>
-<ul><li>Fixed double file extension printing in output messages.</li>
+<div class="section level3">
+<h3 id="bug-fixes-1-1-0">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-1-1-0"></a></h3>
+<ul><li>Fixed duplicated file extensions in output messages.</li>
 </ul></div>
 </div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.0.0" id="tidyplate-100">tidyplate 1.0.0<a class="anchor" aria-label="anchor" href="#tidyplate-100"></a></h2><p class="text-muted">CRAN release: 2024-01-11</p>
-<div class="section level4">
-<h4 id="minor-changes-1-0-0">Minor changes<a class="anchor" aria-label="anchor" href="#minor-changes-1-0-0"></a></h4>
-<ul><li>Added quotes around package name in DESCRIPTION.</li>
-<li>Removed unnecessary files.</li>
+<div class="section level3">
+<h3 id="minor-improvements-1-0-0">Minor improvements<a class="anchor" aria-label="anchor" href="#minor-improvements-1-0-0"></a></h3>
+<ul><li>Added quotation marks around the package name in <code>DESCRIPTION</code>.</li>
+<li>Removed unnecessary package files.</li>
 </ul></div>
 </div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.9.0" id="tidyplate-090">tidyplate 0.9.0<a class="anchor" aria-label="anchor" href="#tidyplate-090"></a></h2>
-<div class="section level4">
-<h4 id="features-0-9-0">Features<a class="anchor" aria-label="anchor" href="#features-0-9-0"></a></h4>
-<ul><li>
-<code><a href="../reference/tidy_plate.html">tidy_plate()</a></code>: Convert microwell plate data into tibbles.</li>
-<li>
-<code><a href="../reference/check_plate.html">check_plate()</a></code>: Verify errors in input file.</li>
-<li>
-<code><a href="../reference/view_plate_names.html">view_plate_names()</a></code>: Get individual plate names in data.</li>
+<div class="section level3">
+<h3 id="initial-release-0-9-0">Initial release<a class="anchor" aria-label="anchor" href="#initial-release-0-9-0"></a></h3>
+<ul><li>Introduced <code><a href="../reference/tidy_plate.html">tidy_plate()</a></code> to convert microplate data into tidy tibbles.</li>
+<li>Introduced <code><a href="../reference/check_plate.html">check_plate()</a></code> to validate microplate input files.</li>
+<li>Introduced <code><a href="../reference/view_plate_names.html">view_plate_names()</a></code> to retrieve individual plate names from input files.</li>
 </ul></div>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
