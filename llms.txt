@@ -86,7 +86,7 @@ incorrect_file <- system.file("extdata",
 check_plate(incorrect_file) # Error type displayed
 #> Error:
 #> ! Invalid plate row identifiers.
-#> ℹ File: /tmp/Rtmpiq7Xdo/temp_libpath4823b32de2f5b/tidyplate/extdata/incorrect_format.csv
+#> ℹ File: /tmp/Rtmpiq7Xdo/temp_libpath4823b6cc2d04b/tidyplate/extdata/incorrect_format.csv
 #> ℹ Plate 2 ("partial")
 #> ✖ Cell A16 (imported row 16, column 1): expected "E"; found <missing>.
 ```
