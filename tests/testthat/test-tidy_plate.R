@@ -1,237 +1,229 @@
-for (i in c(6, 12, 24, 48, 96, 384, 1536)) {
-  path <- paste0("test_data/", i, "/")
+# Supported geometries and file formats --------------------------------------
+plate_dimensions <- list(
+  `6` = c(2L, 3L), `12` = c(3L, 4L), `24` = c(4L, 6L),
+  `48` = c(6L, 8L), `96` = c(8L, 12L),
+  `384` = c(16L, 24L), `1536` = c(32L, 48L)
+)
 
-  test_that("tidy_plate works for same data type for all plates in a single file", {
-    csv_num <- paste0(path, "allPlatesNumeric.csv")
-    xlsx_num <- paste0(path, "allPlatesNumeric.xlsx")
-    csv_char <- paste0(path, "allPlatesChar.csv")
-    xlsx_char <- paste0(path, "allPlatesChar.xlsx")
+invalid_cases <- c(
+  extraCol          = "tidyplate_error_invalid_geometry",
+  twoPlatesExtraCol = "tidyplate_error_invalid_geometry",
+  noName            = "tidyplate_error_plate_names",
+  sameNames         = "tidyplate_error_plate_names",
+  badColRowName     = "tidyplate_error_row_ids",
+  emptyColRowName   = "tidyplate_error_row_ids",
+  badRowName        = "tidyplate_error_row_ids",
+  emptyRowName      = "tidyplate_error_row_ids",
+  badColName        = "tidyplate_error_column_ids",
+  emptyColName      = "tidyplate_error_column_ids"
+)
 
-    expect_no_error(suppressMessages(tidy_plate(csv_num, well_id = "wells")))
-    expect_no_error(suppressMessages(tidy_plate(xlsx_num, well_id = "wells")))
-    expect_no_error(suppressMessages(tidy_plate(csv_char, well_id = "wells")))
-    expect_no_error(suppressMessages(tidy_plate(xlsx_char, well_id = "wells")))
-  })
+for (size in names(plate_dimensions)) {
+  for (ext in c("csv", "xlsx")) {
+    fixture <- function(name) {
+      file.path("test_data", size, paste0(name, ".", ext))
+    }
 
-  test_that("tidy_plate works for complete valid data", {
-    csv_file <- paste0(path, "allWellIds.csv")
-    xlsx_file <- paste0(path, "allWellIds.xlsx")
+    read_plate <- function(name, well_id = "wells") {
+      suppressMessages(tidy_plate(fixture(name), well_id = well_id))
+    }
 
-    result_csv <- suppressMessages(tidy_plate(csv_file, well_id = "wells"))
-    result_xlsx <- suppressMessages(tidy_plate(xlsx_file, well_id = "wells"))
+    label <- paste(size, ext, sep = "-")
+    nr <- plate_dimensions[[size]][1L]
+    nc <- plate_dimensions[[size]][2L]
+    rows <- c(LETTERS, paste0("A", LETTERS))[seq_len(nr)]
+    expected_wells <- sort(paste0(
+      rep(rows, each = nc), rep(sprintf("%02d", seq_len(nc)), times = nr)
+    ))
 
-    expect_identical(result_csv$values, result_csv$wells)
-    expect_identical(result_xlsx$values, result_xlsx$wells)
-  })
+    test_that(paste(label, "numeric plates work"), {
+      result <- read_plate("allPlatesNumeric")
+      expect_gt(ncol(result), 1L)
+      expect_true(all(vapply(result[-1L], is.numeric, logical(1L))))
+    })
 
-  test_that("tidy_plate works for missing data from plate", {
-    csv_file <- paste0(path, "wellIdsAndEmptyWells.csv")
-    xlsx_file <- paste0(path, "wellIdsAndEmptyWells.xlsx")
+    test_that(paste(label, "character plates work"), {
+      result <- read_plate("allPlatesChar")
+      expect_gt(ncol(result), 1L)
+      expect_true(all(vapply(result[-1L], is.character, logical(1L))))
+    })
 
-    result_csv <- suppressMessages(tidy_plate(csv_file, well_id = "wells"))
-    result_xlsx <- suppressMessages(tidy_plate(xlsx_file, well_id = "wells"))
+    test_that(paste(label, "complete plates work"), {
+      result <- read_plate("allWellIds")
+      expect_s3_class(result, "tbl_df")
+      expect_named(result, c("wells", "values"))
+      expect_equal(nrow(result), as.integer(size))
+      expect_identical(result$wells, expected_wells)
+      expect_identical(result$values, result$wells)
+    })
 
-    expect_identical(result_csv$values, result_csv$wells)
-    expect_identical(result_xlsx$values, result_xlsx$wells)
-  })
+    test_that(paste(label, "missing wells are removed"), {
+      result <- read_plate("wellIdsAndEmptyWells")
+      expect_identical(result$values, result$wells)
+      expect_lt(nrow(result), as.integer(size))
+      expect_gt(nrow(result), 0L)
+      expect_false(anyNA(result$values))
+      expect_true(all(result$wells %in% expected_wells))
+    })
 
-  test_that("tidy_plate works with one full plate and one partially empty", {
-    csv_file <- paste0(path, "oneFullOnePartEmpty.csv")
-    xlsx_file <- paste0(path, "oneFullOnePartEmpty.xlsx")
+    test_that(paste(label, "partially empty plates work"), {
+      result <- read_plate("oneFullOnePartEmpty")
+      expect_named(result, c("wells", "full", "partial"))
+      expect_equal(nrow(result), as.integer(size))
+      expect_identical(result$full, result$wells)
+      expect_true(anyNA(result$partial))
+      expect_true(any(!is.na(result$partial)))
+      expect_true(all(is.na(result$partial) | result$partial == result$wells))
+    })
 
-    result_csv <- suppressMessages(tidy_plate(csv_file, well_id = "wells"))
-    result_xlsx <- suppressMessages(tidy_plate(xlsx_file, well_id = "wells"))
+    test_that(paste(label, "default well_id works"), {
+      result <- suppressMessages(tidy_plate(fixture("allWellIds")))
+      expect_s3_class(result, "tbl_df")
+      expect_identical(names(result)[1L], "well")
+    })
 
-    expect_identical(result_csv$full, result_csv$wells)
-    expect_identical(result_xlsx$full, result_xlsx$wells)
-    r_csv <- is.na(result_csv$partial) | result_csv$partial == as.character(result_csv$wells)
-    r_xlsx <- is.na(result_xlsx$partial) | result_xlsx$partial == as.character(result_xlsx$wells)
-    expect_true(all(r_csv))
-    expect_true(all(r_xlsx))
-  })
+    test_that(paste(label, "custom well_id works"), {
+      result <- read_plate("allWellIds", well_id = "well_position")
+      expect_identical(names(result)[1L], "well_position")
+      expect_identical(result$well_position, expected_wells)
+    })
 
-  test_that("tidy_plate returns a tbl_df", {
-    expect_s3_class(suppressMessages(tidy_plate(paste0(path, "allWellIds.csv"))), "tbl_df")
-    expect_s3_class(suppressMessages(tidy_plate(paste0(path, "allWellIds.xlsx"))), "tbl_df")
-  })
+    test_that(paste(label, "special characters work"), {
+      result <- read_plate("weirdCharacters")
+      expect_identical(result$values[1:3], c("#a", "`abc", "~"))
+    })
 
-  test_that("tidy_plate allows weird characters", {
-    csv_file <- paste0(path, "weirdCharacters.csv")
-    xlsx_file <- paste0(path, "weirdCharacters.xlsx")
+    test_that(paste(label, "single well works"), {
+      result <- read_plate("oneWell")
+      expect_equal(nrow(result), 1L)
+      expect_identical(result$values, "singleton")
+      expect_true(result$wells %in% expected_wells)
+    })
 
-    result_csv <- suppressMessages(tidy_plate(csv_file, well_id = "wells"))
-    result_xlsx <- suppressMessages(tidy_plate(xlsx_file, well_id = "wells"))
+    for (case in names(invalid_cases)) {
+      test_that(paste(label, "rejects", case), {
+        expect_error(tidy_plate(fixture(case), well_id = "wells"),
+          class = invalid_cases[[case]]
+        )
+      })
+    }
 
-    expect_identical(result_csv$values[1:3], c("#a", "`abc", "~"))
-    expect_identical(result_xlsx$values[1:3], c("#a", "`abc", "~"))
-  })
-
-  test_that("tidy_plate works with single well", {
-    csv_file <- paste0(path, "oneWell.csv")
-    xlsx_file <- paste0(path, "oneWell.xlsx")
-
-    result_csv <- suppressMessages(tidy_plate(csv_file, well_id = "wells"))
-    result_xlsx <- suppressMessages(tidy_plate(xlsx_file, well_id = "wells"))
-
-    expect_identical(result_csv$values, "singleton")
-    expect_identical(result_xlsx$values, "singleton")
-  })
-
-  test_that("tidy_plate throws error when plate format is not correct", {
-    csv_file_1 <- paste0(path, "extraCol.csv")
-    csv_file_2 <- paste0(path, "twoPlatesExtraCol.csv")
-    xlsx_file_1 <- paste0(path, "extraCol.xlsx")
-    xlsx_file_2 <- paste0(path, "twoPlatesExtraCol.xlsx")
-
-    expect_error(
-      tidy_plate(csv_file_1, well_id = "wells"),
-      regexp = "is not a valid input file"
-    )
-    expect_error(
-      tidy_plate(csv_file_2, well_id = "wells"),
-      regexp = "is not a valid input file"
-    )
-    expect_error(
-      tidy_plate(xlsx_file_1, well_id = "wells"),
-      regexp = "is not a valid input file"
-    )
-    expect_error(
-      tidy_plate(xlsx_file_2, well_id = "wells"),
-      regexp = "is not a valid input file"
-    )
-  })
-
-  test_that("tidy_plate throws error when well_id argument matches plate names", {
-    csv_file <- paste0(path, "oneFullOnePartEmpty.csv")
-    xlsx_file <- paste0(path, "oneFullOnePartEmpty.xlsx")
-
-    expect_error(
-      tidy_plate(csv_file, well_id = "full"),
-      regexp = "`well_id` value is invalid"
-    )
-    expect_error(
-      tidy_plate(xlsx_file, well_id = "full"),
-      regexp = "`well_id` value is invalid"
-    )
-  })
-
-  test_that("tidy_plate throws error when plate names are empty", {
-
-    csv_file_1 <- paste0(path, "noName.csv")
-    xlsx_file_1 <- paste0(path, "noName.xlsx")
-
-    expect_error(
-      tidy_plate(csv_file_1, well_id = "wells"),
-      regexp = "Empty (blank or NA) plate name(s) found in", fixed = TRUE)
-    expect_error(
-      tidy_plate(xlsx_file_1, well_id = "wells"),
-      regexp = "Empty (blank or NA) plate name(s) found in", fixed = TRUE)
-  })
-
-  test_that("tidy_plate throws error when plate names are not unique", {
-    csv_file_1 <- paste0(path, "sameNames.csv")
-    xlsx_file_1 <- paste0(path, "sameNames.xlsx")
-
-    expect_error(
-      tidy_plate(csv_file_1, well_id = "wells"),
-      regexp = "Duplicated plate name(s) found in", fixed = TRUE)
-
-    expect_error(
-      tidy_plate(xlsx_file_1, well_id = "wells"),
-      regexp = "Duplicated plate name(s) found in", fixed = TRUE)
-  })
-
-  test_that("tidy_plate throws error when row and column ids are empty or bad", {
-    csv_file_1 <- paste0(path, "badColRowName.csv")
-    xlsx_file_1 <- paste0(path, "badColRowName.xlsx")
-    csv_file_2 <- paste0(path, "emptyColRowName.csv")
-    xlsx_file_2 <- paste0(path, "emptyColRowName.xlsx")
-
-    expect_error(
-      tidy_plate(csv_file_1, well_id = "wells"),
-      "Verify row and column ids in badColRowName.csv.")
-    expect_error(
-      tidy_plate(xlsx_file_1, well_id = "wells"),
-      "Verify row and column ids in badColRowName.xlsx.")
-    expect_error(
-      tidy_plate(csv_file_2, well_id = "wells"),
-      "Verify row and column ids in emptyColRowName.csv.")
-    expect_error(
-      tidy_plate(xlsx_file_2, well_id = "wells"),
-      "Verify row and column ids in emptyColRowName.xlsx.")
-  })
-
-  test_that("tidy_plate throws error when row id(s) are empty or bad", {
-    csv_file_1 <- paste0(path, "badRowName.csv")
-    xlsx_file_1 <- paste0(path, "badRowName.xlsx")
-    csv_file_2 <- paste0(path, "emptyRowName.csv")
-    xlsx_file_2 <- paste0(path, "emptyRowName.xlsx")
-
-    expect_error(tidy_plate(csv_file_1, well_id = "wells"),
-                 regexp = "Verify row ids in ")
-    expect_error(tidy_plate(xlsx_file_1, well_id = "wells"),
-                 regexp = "Verify row ids in ")
-    expect_error(tidy_plate(csv_file_2, well_id = "wells"),
-                 regexp = "Verify row ids in ")
-    expect_error(tidy_plate(xlsx_file_2, well_id = "wells"),
-                 regexp = "Verify row ids in ")
-  })
-
-  test_that("tidy_plate throws error when column id(s) are empty or bad", {
-    csv_file_1 <- paste0(path, "badColName.csv")
-    xlsx_file_1 <- paste0(path, "badColName.xlsx")
-    csv_file_2 <- paste0(path, "emptyColName.csv")
-    xlsx_file_2 <- paste0(path, "emptyColName.xlsx")
-
-    expect_error(tidy_plate(csv_file_1, well_id = "wells"),
-                 regexp = "Verify column id(s) in ")
-    expect_error(tidy_plate(xlsx_file_1, well_id = "wells"),
-                 regexp = "Verify column id(s) in ")
-    expect_error(tidy_plate(csv_file_2, well_id = "wells"),
-                 regexp = "Verify column id(s) in ")
-    expect_error(tidy_plate(xlsx_file_2, well_id = "wells"),
-                 regexp = "Verify column id(s) in ")
-  })
+    test_that(paste(label, "rejects conflicting well_id"), {
+      expect_error(
+        tidy_plate(fixture("oneFullOnePartEmpty"), well_id = "full"),
+        class = "tidyplate_error_invalid_well_id"
+      )
+    })
+  }
 }
 
-test_that("tidy_plate throws an error when user inputs more than one file", {
-  file_1 <- "test_data/allWellIds.csv"
-  file_2 <- "test_data/oneFullOnePartEmpty.csv"
+# Input argument validation -------------------------------------------------
+test_that("tidy_plate rejects invalid file arguments", {
+  invalid <- list(
+    NULL, character(0), NA_character_, "",
+    TRUE, 1, 1L, c("a.csv", "b.csv")
+  )
+  for (file in invalid) {
+    expect_error(tidy_plate(file), class = "tidyplate_error_invalid_file")
+  }
+})
 
-  expect_error(
-    tidy_plate(file = c(file_1, file_2)),
-    "Invalid input: More than one file provided."
+test_that("tidy_plate rejects invalid well_id arguments", {
+  file <- file.path("test_data", "96", "allWellIds.csv")
+  invalid <- list(
+    NULL, character(0), NA_character_, "",
+    1, 1L, TRUE, c("xxx", "yyy")
+  )
+  for (well_id in invalid) {
+    expect_error(tidy_plate(file, well_id = well_id),
+      class = "tidyplate_error_invalid_well_id"
+    )
+  }
+})
+
+test_that("tidy_plate rejects nonexistent files", {
+  for (ext in c("csv", "xls", "xlsx")) {
+    expect_error(tidy_plate(tempfile(fileext = paste0(".", ext))),
+      class = "tidyplate_error_file_not_found"
+    )
+  }
+})
+
+test_that("tidy_plate rejects unsupported file formats", {
+  expect_error(tidy_plate("test_data/badFileType.txt"),
+    class = "tidyplate_error_file_format"
   )
 })
 
-test_that("tidy_plate throws an error when `well_id` argument not a character vector of length 1", {
-  file <- "test_data/allWellIds.csv"
-
-  expect_error(tidy_plate(file, well_id = 1), "`well_id` should be a single character string.")
-  expect_error(tidy_plate(file, well_id = 1L), "`well_id` should be a single character string.")
-  expect_error(tidy_plate(file, well_id = c("xxx", "yyy")), "`well_id` should be a single character string.")
-  expect_error(tidy_plate(file, well_id = TRUE), "`well_id` should be a single character string.")
+test_that("tidy_plate rejects empty files", {
+  expect_error(tidy_plate("test_data/emptyFile.csv"),
+    class = "tidyplate_error_empty_input"
+  )
 })
 
-# Test for filenames extraction
-test_that("tidy_plate throws an error when input file is non existant", {
-  csv_file <- "test_data/doesNotExist.csv"
-  xlsx_file <- "test_data/doesNotExist.xlsx"
+# Regression tests for the v4 extraction algorithm --------------------------
+# Use temporary CSVs without adding a package dependency.
+with_plate_csv <- function(lines, code) {
+  file <- tempfile(fileext = ".csv")
+  on.exit(unlink(file), add = TRUE)
+  writeLines(lines, file)
+  code(file)
+}
 
-  expect_error(tidy_plate(csv_file), "File does not exist!")
-  expect_error(tidy_plate(xlsx_file), "File does not exist!")
+test_that("tidy_plate supports mixed types across plates", {
+  with_plate_csv(c(
+    "numeric,1,2,3", "A,10,20,30", "B,40,50,60", ",,,",
+    "character,1,2,3", "A,a,b,c", "B,d,e,f"
+  ), function(file) {
+    result <- suppressMessages(tidy_plate(file))
+    expect_identical(result$numeric, c(10L, 20L, 30L, 40L, 50L, 60L))
+    expect_identical(result$character, letters[1:6])
+  })
 })
 
-test_that("tidy_plate throws an error when input file is not csv or xlsx", {
-  file <- "test_data/badFileType.txt"
-
-  expect_error(tidy_plate(file),
-               regexp = "Unsupported file format. Please use CSV or Excel ")
+test_that("tidy_plate retains the union of populated wells", {
+  with_plate_csv(c(
+    "numeric,1,2,3", "A,10,,", "B,,,30", ",,,",
+    "character,1,2,3", "A,,hello,", "B,,,world"
+  ), function(file) {
+    result <- suppressMessages(tidy_plate(file))
+    expect_identical(result$well, c("A01", "A02", "B03"))
+    expect_identical(result$numeric, c(10L, NA_integer_, 30L))
+    expect_identical(result$character, c(NA_character_, "hello", "world"))
+  })
 })
 
-test_that("tidy_plate throws an error when input file is empty", {
-  csv_file <- "test_data/emptyFile.csv"
+test_that("tidy_plate rejects completely empty plates", {
+  with_plate_csv(c("values,1,2,3", "A,,,", "B,,,"), function(file) {
+    expect_error(tidy_plate(file), class = "tidyplate_error_empty_plates")
+  })
+})
 
-  expect_error(tidy_plate(csv_file),
-               regexp = " is empty")
+test_that("tidy_plate permits an empty plate beside a populated plate", {
+  with_plate_csv(c(
+    "full,1,2,3", "A,10,20,30", "B,40,50,60", ",,,",
+    "empty,1,2,3", "A,,,", "B,,,"
+  ), function(file) {
+    result <- suppressMessages(tidy_plate(file))
+    expect_named(result, c("well", "full", "empty"))
+    expect_equal(nrow(result), 6L)
+    expect_true(all(is.na(result$empty)))
+    expect_false(anyNA(result$full))
+  })
+})
+
+test_that("tidy_plate rejects nonempty separator rows", {
+  with_plate_csv(c(
+    "plate1,1,2,3", "A,10,20,30", "B,40,50,60", ",unexpected,,",
+    "plate2,1,2,3", "A,11,21,31", "B,41,51,61"
+  ), function(file) {
+    expect_error(tidy_plate(file), class = "tidyplate_error_separator")
+  })
+})
+
+test_that("tidyplate errors inherit from the parent class", {
+  err <- tryCatch(tidy_plate(tempfile(fileext = ".csv")), error = identity)
+  expect_s3_class(err, "tidyplate_error_file_not_found")
+  expect_s3_class(err, "tidyplate_error")
+  expect_s3_class(err, "rlang_error")
 })

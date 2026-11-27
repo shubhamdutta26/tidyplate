@@ -22,17 +22,14 @@ Useful links:
   \item Report bugs at \url{https://github.com/shubhamdutta26/tidyplate/issues}
 }
 
-
-Useful links:
-\itemize{
-  \item \url{https://www.shubhamdutta.com/tidyplate/}
-  \item \url{https://github.com/shubhamdutta26/tidyplate}
-  \item Report bugs at \url{https://github.com/shubhamdutta26/tidyplate/issues}
-}
-
 }
 \author{
 \strong{Maintainer}: Shubham Dutta \email{shubhamdutta26@gmail.com} (\href{https://orcid.org/0000-0001-8484-0717}{ORCID}) [copyright holder]
+
+Authors:
+\itemize{
+  \item Shubham Dutta \email{shubhamdutta26@gmail.com} (\href{https://orcid.org/0000-0001-8484-0717}{ORCID}) [copyright holder]
+}
 
 }
 \keyword{internal}

@@ -24,6 +24,11 @@ A tibble.
 a tibble for downstream data analysis. In order to create an template file
 use the \code{build_plate()} function.
 }
+\details{
+Validation errors identify the first detected problem, with the
+input file, plate and cell coordinates when available. Coordinates refer to
+the imported table (A1 is its top-left cell).
+}
 \examples{
 file_path <- system.file("extdata", "example_12_well.xlsx",
   package = "tidyplate"

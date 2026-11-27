@@ -17,13 +17,17 @@ column.}
 number (integer).}
 }
 \value{
-An message indicating whether the input file is compatible with the
+A message indicating whether the input file is compatible with the
 \code{tidy_plate()} function
 }
 \description{
 \code{check_plate()} performs quality checks on the input microwell shaped data and
-warns the user if there is any discrepancy. The user can either fix the input
+throws an error if there is any discrepancy. The user can either fix the input
 file or use the \code{build_plate()} function to build a template csv or xlsx file.
+}
+\details{
+Validation reports the first detected problem with file, plate and
+cell coordinates when available. Coordinates refer to the imported table.
 }
 \examples{
 file_path <- system.file(

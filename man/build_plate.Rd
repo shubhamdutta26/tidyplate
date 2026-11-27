@@ -34,6 +34,10 @@ A csv or xlsx template file.
 used as a template for storing plate data. Ensure that plate names are unique.
 Once populated it can be used as an input for \code{tidy_plate()} function.
 }
+\details{
+Validation errors identify invalid arguments and, where applicable,
+the plate-name position and planned output cell address.
+}
 \examples{
 temp_file <- tempfile(fileext = ".csv")
 

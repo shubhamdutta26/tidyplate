@@ -1,0 +1,8 @@
+"plate_format","plater","tidyplate","ratio","interpretation"
+6,26.50266,2.5990145,10.1971958986762,"tidyplate is 10.20x faster than plater"
+12,27.5361925,2.549089,10.8023660609732,"tidyplate is 10.80x faster than plater"
+24,29.865036,2.6122805,11.4325532805531,"tidyplate is 11.43x faster than plater"
+48,28.691104,2.3444945,12.2376503762325,"tidyplate is 12.24x faster than plater"
+96,34.8837535,3.0336,11.4991276041667,"tidyplate is 11.50x faster than plater"
+384,59.854636,3.4326755,17.4367300375465,"tidyplate is 17.44x faster than plater"
+1536,142.8459395,6.7210275,21.2535865237867,"tidyplate is 21.25x faster than plater"

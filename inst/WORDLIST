@@ -1,3 +1,4 @@
+Benchmarking
 CMD
 COVID
 Codecov
@@ -10,12 +11,14 @@ README
 RIA
 Roxygen
 Tibbles
+XLS
+XLSX
 benchmarking
 csv
-diplays
 microplate
 microplates
 microwell
+plater
 tibble
 tibbles
 tidyplate’

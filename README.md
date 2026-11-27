@@ -44,6 +44,7 @@ standard microplate formats namely: 6-well, 12-well, 24-well, 48-well,
 
 <img src="man/figures/README_tidy_plate.png" alt="This figure demonstrates how to format the 12-well plate input file. Colors are for visualization purposes only." width="100%" />
 <p class="caption">
+
 This figure demonstrates how to format the 12-well plate input file.
 Colors are for visualization purposes only.
 </p>
@@ -88,21 +89,23 @@ First check if the input file is valid or not:
 
 ``` r
 library(tidyplate)
-file <- system.file("extdata", 
-                    "example_12_well.xlsx", 
-                    package = "tidyplate")
+file <- system.file("extdata",
+  "example_12_well.xlsx",
+  package = "tidyplate"
+)
 check_plate(file) # No error for valid file
 #> example_12_well.xlsx: OK; Plate type: 12-well
 
 incorrect_file <- system.file("extdata",
-                              "incorrect_format.csv",
-                              package = "tidyplate")
+  "incorrect_format.csv",
+  package = "tidyplate"
+)
 check_plate(incorrect_file) # Error type displayed
 #> Error:
-#> ! Verify row and column ids in incorrect_format.csv.
-#> ℹ Expected column ids: 1, 2, 3, and so on.
-#> ℹ Expected row ids: A, B, C, and so on.
-#> ℹ Use the `build_plate()` function to build an empty template.
+#> ! Invalid plate row identifiers.
+#> ℹ File: /tmp/RtmpX9X2NL/temp_libpath4322499a7de1/tidyplate/extdata/incorrect_format.csv
+#> ℹ Plate 2 ("partial")
+#> ✖ Cell A16 (imported row 16, column 1): expected "E"; found <missing>.
 ```
 
 As mentioned above, the formatting of the input file is very important.
@@ -110,9 +113,11 @@ A csv or excel template for each plate type can be created using the
 `build_plate` function:
 
 ``` r
-build_plate(plate_type = 96, 
-            n_plates = 2, 
-            file_type = "xlsx") # default is csv
+build_plate(
+  plate_type = 96,
+  n_plates = 2,
+  file_type = "xlsx"
+) # default is csv
 ```
 
 If you want to retrieve the names of individual plates:

@@ -7,7 +7,7 @@
 view_plate_names(file, sheet = 1)
 }
 \arguments{
-\item{file}{This is the path to a xlsx or csv file containing data for the
+\item{file}{This is the path to an XLS, XLSX or CSV file containing data for the
 following types of plates: 6, 12, 24, 48, 96, 384, and 1536.}
 
 \item{sheet}{If file type is xlsx this is the sheet name (character) or
@@ -18,8 +18,12 @@ A character vector
 }
 \description{
 \code{view_plate_names()} returns the names of all plates in the input file as a
-character vector. In case of empty or duplicates it diplays a warning and
-then returns the plate names.
+character vector. If names are empty or duplicated, it emits an informational
+message and returns the names. If both issues occur, it throws an error.
+}
+\details{
+Name diagnostics identify the plate and imported cell address. Empty
+or duplicate names alone are informational; both together are an error.
 }
 \examples{
 file_path <- system.file("extdata", "example_12_well.xlsx", package = "tidyplate")

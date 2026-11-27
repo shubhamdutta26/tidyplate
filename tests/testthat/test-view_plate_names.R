@@ -1,116 +1,81 @@
-for (i in c(6, 12, 24, 48, 96, 384, 1536)) {
-  path <- paste0("test_data/", i, "/")
+for (i in c(6L, 12L, 24L, 48L, 96L, 384L, 1536L)) {
+  path <- file.path("test_data", i)
 
-  test_that("view_plate_names extracts the correct names", {
-    csv_file <- paste0(path, "oneFullOnePartEmpty.csv")
-    xlsx_file <- paste0(path, "oneFullOnePartEmpty.xlsx")
-
-    result_csv <- view_plate_names(csv_file)
-    result_xlsx <- view_plate_names(xlsx_file)
-
-    expected_output <- c("full", "partial")
-
-    expect_identical(result_csv, expected_output)
-    expect_identical(result_xlsx, expected_output)
+  test_that(paste("view_plate_names extracts names from", i, "well plates"), {
+    for (ext in c("csv", "xlsx")) {
+      file <- file.path(path, paste0("oneFullOnePartEmpty.", ext))
+      expect_identical(view_plate_names(file), c("full", "partial"))
+    }
   })
 
-  test_that("view_plate_names throws error when plate format is not correct", {
-    csv_file_1 <- paste0(path, "extraCol.csv")
-    csv_file_2 <- paste0(path, "twoPlatesExtraCol.csv")
-    xlsx_file_1 <- paste0(path, "extraCol.xlsx")
-    xlsx_file_2 <- paste0(path, "twoPlatesExtraCol.xlsx")
-
-    expect_error(
-      view_plate_names(csv_file_1),
-      regexp = "is not a valid input file"
-    )
-    expect_error(
-      view_plate_names(csv_file_2),
-      regexp = "is not a valid input file"
-    )
-    expect_error(
-      view_plate_names(xlsx_file_1),
-      regexp = "is not a valid input file"
-    )
-    expect_error(
-      view_plate_names(xlsx_file_2),
-      regexp = "is not a valid input file"
-    )
+  test_that(paste("view_plate_names rejects invalid", i, "well dimensions"), {
+    for (stem in c("extraCol", "twoPlatesExtraCol")) {
+      for (ext in c("csv", "xlsx")) {
+        file <- file.path(path, paste0(stem, ".", ext))
+        expect_error(view_plate_names(file), class = "tidyplate_invalid_format")
+      }
+    }
   })
 
-  test_that("view_plate_names message if no plate names", {
-    csv_file <- paste0(path, "noName.csv")
-    xlsx_file <- paste0(path, "noName.xlsx")
-
-    expect_message(view_plate_names(csv_file), regexp = "Empty ")
-    expect_message(view_plate_names(xlsx_file), regexp = "Empty ")
+  test_that(paste("view_plate_names reports empty names and returns them:", i), {
+    for (ext in c("csv", "xlsx")) {
+      file <- file.path(path, paste0("noName.", ext))
+      expect_message(ids <- view_plate_names(file),
+        class = "tidyplate_invalid_plate_name_message"
+      )
+      expect_type(ids, "character")
+      expect_true(any(is.na(ids) | ids %in% c("", " ")))
+    }
   })
 
-  test_that("view_plate_names message if duplicated plate names", {
-    csv_file <- paste0(path, "sameNames.csv")
-    xlsx_file <- paste0(path, "sameNames.xlsx")
-
-    expect_message(view_plate_names(csv_file), regexp = "Duplicated plate ")
-    expect_message(view_plate_names(xlsx_file), regexp = "Duplicated plate ")
+  test_that(paste("view_plate_names reports duplicate names and returns them:", i), {
+    for (ext in c("csv", "xlsx")) {
+      file <- file.path(path, paste0("sameNames.", ext))
+      expect_message(ids <- view_plate_names(file),
+        class = "tidyplate_invalid_plate_name_message"
+      )
+      expect_type(ids, "character")
+      expect_true(anyDuplicated(ids[!is.na(ids) & !ids %in% c("", " ")]) > 0L)
+    }
   })
 }
 
-test_that("view_plate_names throws an error when user inputs more than one file", {
-  file_1 <- "test_data/allWellIds.csv"
-  file_2 <- "test_data/oneFullOnePartEmpty.csv"
+test_that("view_plate_names rejects invalid file arguments", {
+  files <- file.path("test_data", c("allWellIds.csv", "oneFullOnePartEmpty.csv"))
+  for (file in list(files, 1L, NA_character_, "", character())) {
+    expect_error(view_plate_names(file), class = "tidyplate_invalid_argument")
+  }
+})
 
-  expect_error(
-    view_plate_names(file = c(file_1, file_2)),
-    "Invalid input: More than one file provided."
+test_that("view_plate_names rejects missing files", {
+  for (ext in c("csv", "xlsx")) {
+    file <- tempfile(fileext = paste0(".", ext))
+    expect_error(view_plate_names(file), class = "tidyplate_file_not_found")
+  }
+})
+
+test_that("view_plate_names rejects unsupported file types", {
+  expect_error(view_plate_names(file.path("test_data", "badFileType.txt")),
+    class = "tidyplate_unsupported_file"
   )
 })
 
-# Test for filenames extraction
-test_that("view_plate_names throws an error when input file is non existant", {
-  csv_file <- "test_data/doesNotExist.csv"
-  xlsx_file <- "test_data/doesNotExist.xlsx"
-
-  expect_error(view_plate_names(csv_file),
-               regexp = " does not exist!")
-  expect_error(view_plate_names(xlsx_file),
-               regexp = " does not exist!")
-})
-
-test_that("view_plate_names throws an error when input file is not csv or xlsx", {
-  file <- "test_data/badFileType.txt"
-
-  expect_error(view_plate_names(file),
-               regexp = "Unsupported file format. Please use CSV or Excel ")
-})
-
-test_that("view_plate_names throws an error when input file is empty", {
-  csv_file <- "test_data/emptyFile.csv"
-
-  expect_error(view_plate_names(csv_file),
-               regexp = "file is empty")
-})
-
-
-test_that("view_plate_names throws error when plate format is not correct", {
-  csv_file <- "test_data/extraRow.csv"
-  xlsx_file <- "test_data/extraRow.xlsx"
-
-  expect_error(
-    view_plate_names(csv_file),
-    regexp = "is not a valid input file"
-  )
-  expect_error(
-    view_plate_names(xlsx_file),
-    regexp = "is not a valid input file"
+test_that("view_plate_names rejects empty input files", {
+  expect_error(view_plate_names(file.path("test_data", "emptyFile.csv")),
+    class = "tidyplate_empty_plate"
   )
 })
 
-test_that("view_plate_names error when no name and duplicates", {
-  csv_file <- "test_data/noNameDup.csv"
-  xlsx_file <- "test_data/noNameDup.xlsx"
+test_that("view_plate_names rejects files with extra rows", {
+  for (ext in c("csv", "xlsx")) {
+    file <- file.path("test_data", paste0("extraRow.", ext))
+    expect_error(view_plate_names(file), class = "tidyplate_invalid_format")
+  }
+})
 
-  expect_error(view_plate_names(csv_file),
-               regexp = "& duplicate plate names found in")
-  expect_error(view_plate_names(xlsx_file),
-               regexp = "& duplicate plate names found in")
+test_that("view_plate_names rejects simultaneous empty and duplicate names", {
+  for (ext in c("csv", "xlsx")) {
+    file <- file.path("test_data", paste0("noNameDup.", ext))
+    expect_error(view_plate_names(file), class = "tidyplate_invalid_plate_name")
+  }
 })

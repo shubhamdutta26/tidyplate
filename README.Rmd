@@ -79,14 +79,16 @@ First check if the input file is valid or not:
 #| label: check_plate-xlsx
 #| error: true
 library(tidyplate)
-file <- system.file("extdata", 
-                    "example_12_well.xlsx", 
-                    package = "tidyplate")
+file <- system.file("extdata",
+  "example_12_well.xlsx",
+  package = "tidyplate"
+)
 check_plate(file) # No error for valid file
 
 incorrect_file <- system.file("extdata",
-                              "incorrect_format.csv",
-                              package = "tidyplate")
+  "incorrect_format.csv",
+  package = "tidyplate"
+)
 check_plate(incorrect_file) # Error type displayed
 ```
 
@@ -97,9 +99,11 @@ excel template for each plate type can be created using the `build_plate` functi
 #| label: build-plate-demo
 #| echo: true
 #| eval: false
-build_plate(plate_type = 96, 
-            n_plates = 2, 
-            file_type = "xlsx") # default is csv
+build_plate(
+  plate_type = 96,
+  n_plates = 2,
+  file_type = "xlsx"
+) # default is csv
 ```
 
 If you want to retrieve the names of individual plates:
