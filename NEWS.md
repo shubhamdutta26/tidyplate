@@ -1,4 +1,4 @@
-# tidyplate (development version)
+# tidyplate 3.0.0
 
 # tidyplate 2.2.0
 
