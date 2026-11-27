@@ -9,7 +9,6 @@ Microtiter
 ORCID
 README
 RIA
-Roxygen
 Tibbles
 XLS
 XLSX
@@ -18,7 +17,9 @@ csv
 microplate
 microplates
 microwell
+pkgdown
 plater
+roxygen
 tibble
 tibbles
 tidyplate’
