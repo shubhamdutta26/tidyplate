@@ -3,7 +3,7 @@
 `build_plate()` helps the user build an empty csv or xlsx file that can
 be used as a template for storing plate data. Ensure that plate names
 are unique. Once populated it can be used as an input for
-[`tidy_plate()`](https://www.shubhamdutta.com/tidyplate/reference/tidy_plate.md)
+[`tidy_plate()`](https://shubhamdutta26.github.io/tidyplate/reference/tidy_plate.md)
 function.
 
 ## Usage
@@ -54,8 +54,8 @@ plate-name position and planned output cell address.
 
 ## See also
 
-[`tidy_plate()`](https://www.shubhamdutta.com/tidyplate/reference/tidy_plate.md),
-[`generate_plate()`](https://www.shubhamdutta.com/tidyplate/reference/generate_plate.md)
+[`tidy_plate()`](https://shubhamdutta26.github.io/tidyplate/reference/tidy_plate.md),
+[`generate_plate()`](https://shubhamdutta26.github.io/tidyplate/reference/generate_plate.md)
 
 ## Examples
 

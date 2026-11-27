@@ -3,7 +3,7 @@
 `tidy_plate()` reads a microwell plate shaped csv or excel file and
 returns a tibble for downstream data analysis. In order to create an
 template file use the
-[`build_plate()`](https://www.shubhamdutta.com/tidyplate/reference/build_plate.md)
+[`build_plate()`](https://shubhamdutta26.github.io/tidyplate/reference/build_plate.md)
 function.
 
 ## Usage
@@ -39,8 +39,8 @@ the imported table (A1 is its top-left cell).
 
 ## See also
 
-[`build_plate()`](https://www.shubhamdutta.com/tidyplate/reference/build_plate.md),
-[`generate_plate()`](https://www.shubhamdutta.com/tidyplate/reference/generate_plate.md)
+[`build_plate()`](https://shubhamdutta26.github.io/tidyplate/reference/build_plate.md),
+[`generate_plate()`](https://shubhamdutta26.github.io/tidyplate/reference/generate_plate.md)
 
 ## Examples
 

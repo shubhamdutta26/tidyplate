@@ -18,7 +18,7 @@ standard microplate formats namely: 6-well, 12-well, 24-well, 48-well,
 - `tidy_plate`: Transforms the input file (excel or csv) into a tibble.
 - `generate_plate`: Exports a tibble into plate-shaped csv or xlsx file.
 - `check_plate`: Checks whether the input file is valid for use with
-  [`tidy_plate()`](https://www.shubhamdutta.com/tidyplate/reference/tidy_plate.md).
+  [`tidy_plate()`](https://shubhamdutta26.github.io/tidyplate/reference/tidy_plate.md).
 - `view_plate_names`: Returns names/ id(s) of each plate in the input
   file.
 - `build_plate`: Generates a empty csv or xlsx template for each plate
@@ -86,7 +86,7 @@ incorrect_file <- system.file("extdata",
 check_plate(incorrect_file) # Error type displayed
 #> Error:
 #> ! Invalid plate row identifiers.
-#> ℹ File: /tmp/RtmpX9X2NL/temp_libpath4322499a7de1/tidyplate/extdata/incorrect_format.csv
+#> ℹ File: /tmp/Rtmpiq7Xdo/temp_libpath4823b32de2f5b/tidyplate/extdata/incorrect_format.csv
 #> ℹ Plate 2 ("partial")
 #> ✖ Cell A16 (imported row 16, column 1): expected "E"; found <missing>.
 ```
@@ -140,7 +140,7 @@ generate_plate(data, well_id = "well", plate_type = 12, file = "plate.csv")
 
 For more information on how to use functions on multiple files or
 multi-sheet excel files read the
-[`vignette("advanced")`](https://www.shubhamdutta.com/tidyplate/articles/advanced.md).
+[`vignette("advanced")`](https://shubhamdutta26.github.io/tidyplate/articles/advanced.md).
 
 ## Cite
 

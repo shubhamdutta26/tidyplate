@@ -97,4 +97,4 @@ generate_plate(data, well_id = "well", plate_type = 12, file = "plate.csv")
 
 For more information on how to use functions on multiple files or
 multi-sheet excel files read the
-[`vignette("advanced")`](https://www.shubhamdutta.com/tidyplate/articles/advanced.md).
+[`vignette("advanced")`](https://shubhamdutta26.github.io/tidyplate/articles/advanced.md).

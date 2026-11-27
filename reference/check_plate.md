@@ -3,7 +3,7 @@
 `check_plate()` performs quality checks on the input microwell shaped
 data and throws an error if there is any discrepancy. The user can
 either fix the input file or use the
-[`build_plate()`](https://www.shubhamdutta.com/tidyplate/reference/build_plate.md)
+[`build_plate()`](https://shubhamdutta26.github.io/tidyplate/reference/build_plate.md)
 function to build a template csv or xlsx file.
 
 ## Usage
@@ -30,7 +30,7 @@ check_plate(file, well_id = "well", sheet = 1)
 ## Value
 
 A message indicating whether the input file is compatible with the
-[`tidy_plate()`](https://www.shubhamdutta.com/tidyplate/reference/tidy_plate.md)
+[`tidy_plate()`](https://shubhamdutta26.github.io/tidyplate/reference/tidy_plate.md)
 function
 
 ## Details
@@ -40,7 +40,7 @@ coordinates when available. Coordinates refer to the imported table.
 
 ## See also
 
-[`build_plate()`](https://www.shubhamdutta.com/tidyplate/reference/build_plate.md)
+[`build_plate()`](https://shubhamdutta26.github.io/tidyplate/reference/build_plate.md)
 
 ## Examples
 

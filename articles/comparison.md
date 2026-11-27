@@ -10,14 +10,14 @@ address two aspects of microplate data processing:
 2.  Support for Microsoft Excel files in addition to CSV files.
 
 The
-[`tidyplate::tidy_plate()`](https://www.shubhamdutta.com/tidyplate/reference/tidy_plate.md)
+[`tidyplate::tidy_plate()`](https://shubhamdutta26.github.io/tidyplate/reference/tidy_plate.md)
 function provides an interface for converting microplate data into a
 tidy format, with support for both CSV and Excel input files.
 
 ## Benchmarking methodology
 
 The computational performance of
-[`tidyplate::tidy_plate()`](https://www.shubhamdutta.com/tidyplate/reference/tidy_plate.md)
+[`tidyplate::tidy_plate()`](https://shubhamdutta26.github.io/tidyplate/reference/tidy_plate.md)
 was compared with that of `plater::read_plate()` using the
 `microbenchmark` package.
 

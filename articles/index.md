@@ -3,8 +3,8 @@
 ### All vignettes
 
 - [Read data from several files using
-  \`tidyplate\`](https://www.shubhamdutta.com/tidyplate/articles/advanced.md):
+  \`tidyplate\`](https://shubhamdutta26.github.io/tidyplate/articles/advanced.md):
 - [Performance comparison with
-  plater](https://www.shubhamdutta.com/tidyplate/articles/comparison.md):
+  plater](https://shubhamdutta26.github.io/tidyplate/articles/comparison.md):
 - [Transform microwell plates with
-  \`tidyplate\`](https://www.shubhamdutta.com/tidyplate/articles/getting_started.md):
+  \`tidyplate\`](https://shubhamdutta26.github.io/tidyplate/articles/getting_started.md):

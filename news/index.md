@@ -52,7 +52,7 @@ CRAN release: 2024-12-06
 ### Documentation
 
 - Added a vignette comparing the performance of
-  [`tidy_plate()`](https://www.shubhamdutta.com/tidyplate/reference/tidy_plate.md)
+  [`tidy_plate()`](https://shubhamdutta26.github.io/tidyplate/reference/tidy_plate.md)
   with `plater::read_plate()`.
 - Added the benchmarking script to the `inst/` directory.
 
@@ -63,16 +63,16 @@ CRAN release: 2024-11-18
 ### New features
 
 - Added
-  [`generate_plate()`](https://www.shubhamdutta.com/tidyplate/reference/generate_plate.md)
+  [`generate_plate()`](https://shubhamdutta26.github.io/tidyplate/reference/generate_plate.md)
   to export tidy data into plate-shaped CSV or Excel files.
 
 ### Major changes
 
 - Soft-deprecated the `file_type` argument in
-  [`build_plate()`](https://www.shubhamdutta.com/tidyplate/reference/build_plate.md)
+  [`build_plate()`](https://shubhamdutta26.github.io/tidyplate/reference/build_plate.md)
   in favor of the `file` argument.
 - Updated
-  [`view_plate_names()`](https://www.shubhamdutta.com/tidyplate/reference/view_plate_names.md)
+  [`view_plate_names()`](https://shubhamdutta26.github.io/tidyplate/reference/view_plate_names.md)
   to return plate names even when invalid names are detected,
   accompanied by a warning.
 
@@ -90,7 +90,7 @@ CRAN release: 2024-10-08
 ### Bug fixes
 
 - Exported
-  [`build_plate()`](https://www.shubhamdutta.com/tidyplate/reference/build_plate.md)
+  [`build_plate()`](https://shubhamdutta26.github.io/tidyplate/reference/build_plate.md)
   in the package `NAMESPACE`.
 
 ## tidyplate 2.0.0
@@ -100,7 +100,7 @@ CRAN release: 2024-10-04
 ### New features
 
 - Added
-  [`build_plate()`](https://www.shubhamdutta.com/tidyplate/reference/build_plate.md)
+  [`build_plate()`](https://shubhamdutta26.github.io/tidyplate/reference/build_plate.md)
   to generate microplate templates.
 
 ### Major changes
@@ -141,11 +141,11 @@ CRAN release: 2024-01-11
 ### Initial release
 
 - Introduced
-  [`tidy_plate()`](https://www.shubhamdutta.com/tidyplate/reference/tidy_plate.md)
+  [`tidy_plate()`](https://shubhamdutta26.github.io/tidyplate/reference/tidy_plate.md)
   to convert microplate data into tidy tibbles.
 - Introduced
-  [`check_plate()`](https://www.shubhamdutta.com/tidyplate/reference/check_plate.md)
+  [`check_plate()`](https://shubhamdutta26.github.io/tidyplate/reference/check_plate.md)
   to validate microplate input files.
 - Introduced
-  [`view_plate_names()`](https://www.shubhamdutta.com/tidyplate/reference/view_plate_names.md)
+  [`view_plate_names()`](https://shubhamdutta26.github.io/tidyplate/reference/view_plate_names.md)
   to retrieve individual plate names from input files.

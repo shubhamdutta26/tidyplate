@@ -2,7 +2,7 @@
 
 `generate_plate()` transforms a dataframe or tibble into microwell plate
 data for visual inspection. It performs the reverse of
-[`tidy_plate()`](https://www.shubhamdutta.com/tidyplate/reference/tidy_plate.md).
+[`tidy_plate()`](https://shubhamdutta26.github.io/tidyplate/reference/tidy_plate.md).
 
 ## Usage
 
@@ -43,8 +43,8 @@ file.
 
 ## See also
 
-[`tidy_plate()`](https://www.shubhamdutta.com/tidyplate/reference/tidy_plate.md),
-[`build_plate()`](https://www.shubhamdutta.com/tidyplate/reference/build_plate.md)
+[`tidy_plate()`](https://shubhamdutta26.github.io/tidyplate/reference/tidy_plate.md),
+[`build_plate()`](https://shubhamdutta26.github.io/tidyplate/reference/build_plate.md)
 
 ## Examples
 

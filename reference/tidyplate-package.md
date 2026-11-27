@@ -16,7 +16,7 @@ supports all types of standard microplate formats such as 6-well,
 
 Useful links:
 
-- <https://www.shubhamdutta.com/tidyplate/>
+- <https://shubhamdutta26.github.io/tidyplate/>
 
 - <https://github.com/shubhamdutta26/tidyplate>
 
