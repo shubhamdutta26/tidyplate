@@ -1,5 +1,7 @@
 # Changelog
 
+## tidyplate (development version)
+
 ## tidyplate 3.0.0
 
 CRAN release: 2026-11-27
