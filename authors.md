@@ -8,7 +8,7 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/shubhamdutta26/tidyplate/blob/master/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/shubhamdutta26/tidyplate/blob/v3.0.0/DESCRIPTION)
 
 Dutta S (2026). *tidyplate: Transform Microplate Data into Tibbles*. R
 package version 3.0.0, <https://shubhamdutta26.github.io/tidyplate/>.

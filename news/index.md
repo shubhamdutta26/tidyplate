@@ -2,6 +2,8 @@
 
 ## tidyplate 3.0.0
 
+CRAN release: 2026-11-27
+
 ### Major changes
 
 - Rewrote the core package functions to improve computational
